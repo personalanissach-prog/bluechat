@@ -18,6 +18,14 @@ jobs:
           cp pubspec.yaml app/
           cp lib/main.dart app/lib/
           rm -rf app/test
+      - name: App icon
+        run: |
+          if [ -f icon.png ]; then
+            for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+              s=${d#*:}
+              convert icon.png -resize "${s}x${s}^" -gravity center -extent ${s}x${s} app/android/app/src/main/res/mipmap-${d%:*}/ic_launcher.png
+            done
+          fi
       - name: Permissions and notifications setup
         working-directory: app
         run: |
