@@ -20,6 +20,8 @@ jobs:
           rm -rf app/test
       - name: App icon
         run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          if [ -f icon.png ]; then
           if [ -f icon.png ]; then
             for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
               s=${d#*:}
